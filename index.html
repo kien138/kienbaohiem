@@ -111,7 +111,9 @@ button.ghost{background:transparent!important;color:var(--navy)!important;border
 .quizlink{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;color:var(--navy);text-decoration:none;margin-bottom:18px}
 .quizlink b{color:var(--gold);font-weight:500}
 .ex{display:inline-block;font-size:12px;color:var(--gold);background:var(--cream);border:1px solid var(--line);border-radius:99px;padding:1px 10px;margin-left:6px;font-weight:400}
-.zbtn{display:block;width:100%;margin:6px 0;padding:15px 22px;border-radius:99px;font:inherit;font-weight:500;font-size:16px;background:var(--gold);color:#fff;border:0;cursor:pointer}
+.zbtn{display:block;width:100%;margin:6px 0 4px;padding:18px 22px;border-radius:99px;font:inherit;font-weight:600;font-size:18px;background:var(--navy);color:#fff;border:0;cursor:pointer;box-shadow:0 8px 22px rgba(34,58,82,.28)}
+.zbtn:hover{background:#1a2d41}
+.mdet{margin:8px 0 0;font-size:13px;color:var(--mute);text-align:left}.mdet summary{cursor:pointer;text-align:center}
 .cta a.s2{display:inline-block;margin:6px;color:var(--navy);font-size:14px;text-decoration:underline;padding:6px}
 .story p{font-size:14.5px}.story h2{font-size:20px}
 input[type=range]{width:100%;margin:10px 0 0;accent-color:var(--gold);height:22px;-webkit-appearance:none;appearance:none;background:transparent}
@@ -200,16 +202,16 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
     </div>
 
     <div class="card cta">
-      <h2>Nhận kế hoạch bảo vệ gia đình qua Zalo</h2>
-      <p class="sub">Con số ở trên đã xem miễn phí, không cần để lại thông tin. Nếu anh/chị muốn bản phân tích chi tiết kèm gợi ý cách lấp khoảng thiếu hụt, bấm nút dưới đây. Tin nhắn có sẵn con số vừa tính sẽ được sao chép, anh/chị chỉ cần dán và gửi vào Zalo.</p>
-      <label id="consentRow" style="display:none;font-weight:400;font-size:14px;margin:12px 0;line-height:1.45"><input type="checkbox" id="consent" style="width:auto;margin:0 8px 0 0;vertical-align:middle">Tôi đồng ý gửi các con số vừa nhập (và tên, liên hệ nếu tôi điền bên dưới) tới anh Kiên để nhận bản kế hoạch riêng của gia đình mình.</label>
-      <div id="contactRow" style="display:none;margin:0 0 12px"><div class="grid"><div class="field"><label for="cname" style="font-weight:400">Tên của anh/chị (không bắt buộc)</label><input type="text" id="cname" maxlength="60" placeholder="Ví dụ: anh Nam" autocomplete="off"></div><div class="field"><label for="ccontact" style="font-weight:400">Số điện thoại hoặc tên Zalo (không bắt buộc)</label><input type="text" id="ccontact" maxlength="60" placeholder="Để anh Kiên chủ động nhắn" autocomplete="off"></div></div></div>
-      <div class="msgbox" id="msgBox"></div>
+      <h2>Nhận bản kế hoạch PDF riêng cho gia đình bạn</h2>
+      <p class="sub">Bản PDF được lập riêng theo đúng các con số anh/chị vừa nhập, kèm gợi ý các bước tiếp theo. Miễn phí.</p>
+      <div id="contactRow" style="display:none;margin:0 0 10px;text-align:left"><div class="grid"><div class="field"><input type="text" id="cname" maxlength="60" placeholder="Tên (không bắt buộc)" autocomplete="off" aria-label="Tên của anh/chị"></div><div class="field"><input type="text" id="ccontact" maxlength="60" placeholder="SĐT hoặc Zalo (tuỳ chọn)" autocomplete="off" aria-label="Số điện thoại hoặc tên Zalo"></div></div></div>
+      <label id="consentRow" style="display:none;font-weight:400;font-size:13.5px;margin:0 0 12px;line-height:1.4;text-align:left"><input type="checkbox" id="consent" style="width:auto;margin:0 8px 0 0;vertical-align:middle">Tôi đồng ý gửi các con số này (và tên, liên hệ nếu điền) tới anh Kiên để nhận bản kế hoạch.</label>
       <button class="zbtn" id="zaloBtn" type="button">Nhận kế hoạch qua Zalo</button>
+      <div id="ctaMsg"></div>
       <div><a class="s2" id="lnkInbox" href="#" target="_blank" rel="noopener">Hoặc nhắn Messenger</a>
       <a class="s2" id="lnkBook" href="#" target="_blank" rel="noopener">Hoặc đặt lịch trò chuyện</a></div>
-      <div id="ctaMsg"></div>
-      <p class="hint">Mình chỉ liên hệ một lần để gửi file và giải đáp nếu anh/chị cần. Không gọi dồn, không làm phiền.</p>
+      <details class="mdet"><summary>Xem tin nhắn sẽ được sao chép</summary><div class="msgbox" id="msgBox"></div></details>
+      <p class="hint">Mình chỉ liên hệ một lần để gửi file và giải đáp nếu anh/chị cần. Không gọi dồn.</p>
     </div>
   </section>
 
@@ -427,7 +429,7 @@ $('zaloBtn').addEventListener('click',function(){
     var pd=Object.assign({},window._data,{name:($('cname').value||'').trim().slice(0,60),contact:($('ccontact').value||'').trim().slice(0,60)});try{fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(pd),keepalive:true});sent=true;track('gui-so')}catch(e){}
   }
   var open=function(){if(LINK_ZALO)window.open(LINK_ZALO,'_blank','noopener')};
-  var done=function(ok){$('ctaMsg').textContent=ok?(sent?'Các con số đã được gửi tới anh Kiên. Tin nhắn đã sao chép, Zalo đang mở, anh/chị chỉ cần dán và gửi nhé.':'Đã sao chép tin nhắn. Zalo đang mở, anh/chị chỉ cần dán và gửi nhé.'):'Chưa tự sao chép được. Anh/chị bôi đen nội dung ở khung trên, sao chép rồi dán vào Zalo nhé.';open()};
+  var done=function(ok){$('ctaMsg').textContent=ok?(sent?'Các con số đã được gửi tới anh Kiên. Tin nhắn đã sao chép, Zalo đang mở, anh/chị chỉ cần dán và gửi nhé.':'Đã sao chép tin nhắn. Zalo đang mở, anh/chị chỉ cần dán và gửi nhé.'):'Chưa tự sao chép được. Anh/chị mở mục \'Xem tin nhắn sẽ được sao chép\' bên dưới, bôi đen nội dung, sao chép rồi dán vào Zalo nhé.';open()};
   try{navigator.clipboard.writeText(window._msg||'').then(function(){done(true)},function(){done(false)})}catch(e){done(false)}
 });
 </script>
