@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gia đình anh/chị cần bảo vệ bao nhiêu?</title>
+<meta name="description" content="Trả lời vài câu, có ngay con số tham khảo: gia đình cần bảo vệ bao nhiêu nếu trụ cột không còn thu nhập. Miễn phí, không cần để lại thông tin.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gia đình anh/chị cần bảo vệ bao nhiêu?">
+<meta property="og:description" content="Tính nhanh trong 1 phút, miễn phí, không cần để lại thông tin. Ý kiến cá nhân của Ngọc Kiên.">
+<meta property="og:image" content="https://kien138.github.io/kienbaohiem/og.png">
+<meta property="og:url" content="https://kien138.github.io/kienbaohiem/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#223a52">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23223a52'/%3E%3Cpath d='M32 14l16 6v12c0 10-7 16-16 19-9-3-16-9-16-19V20z' fill='none' stroke='%23b08d57' stroke-width='3'/%3E%3C/svg%3E">
 <meta name="claude:search" content="Công cụ tính nhanh bằng tiếng Việt: nhập thu nhập, chi phí gia đình, nợ, số con, số năm cần bảo vệ để ra con số tham khảo về mức bảo vệ tài chính cho gia đình. Giao diện kem và xanh đậm, nhẹ nhàng, có giải thích công thức. Còn gọi là máy tính nhu cầu bảo vệ tài chính gia đình.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
@@ -11,7 +20,7 @@
 :root{--ink:#1f2a37;--navy:#223a52;--gold:#b08d57;--cream:#f7f3ec;--paper:#fffdf9;--sage:#7d9a8c;--rose:#c9a38f;--line:#e6dfd2;--mute:#6b7280}
 *{box-sizing:border-box}
 body{margin:0;background:linear-gradient(180deg,var(--cream),#efe9dd);color:var(--ink);font-family:'Be Vietnam Pro',system-ui,sans-serif;line-height:1.6;font-weight:400}
-.wrap{max-width:760px;margin:0 auto;padding:40px 20px 120px}
+.wrap{max-width:760px;margin:0 auto;padding:32px 20px 24px}
 .eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:12px;color:var(--gold);font-weight:500}
 h1{font-family:'Playfair Display',serif;font-weight:600;font-size:clamp(28px,5vw,40px);line-height:1.2;margin:10px 0 12px;color:var(--navy)}
 .lead{color:var(--mute);margin:0 0 28px;max-width:56ch}
@@ -88,8 +97,22 @@ button.main:hover{background:#2c4a66}button.main:active{transform:scale(.99)}
 .cta .s{background:transparent;color:var(--navy);border:1px solid var(--navy)}
 #ctaMsg{font-size:13px;color:var(--mute);min-height:20px}
 .disc{font-size:12.5px;color:var(--mute);border-top:1px solid var(--line);padding-top:16px;margin-top:8px}
-.sig{position:fixed;right:16px;bottom:12px;background:rgba(255,253,249,.92);border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-family:'Playfair Display',serif;font-size:13px;color:var(--navy);display:flex;align-items:center;gap:8px;box-shadow:0 4px 14px rgba(34,58,82,.08);z-index:5}
+.sig{width:max-content;max-width:90%;margin:0 auto 40px;background:rgba(255,253,249,.92);border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-family:'Playfair Display',serif;font-size:13px;color:var(--navy);display:flex;align-items:center;gap:8px;box-shadow:0 4px 14px rgba(34,58,82,.08)}
 .sig:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.steps{display:flex;gap:6px;margin:0 0 18px}
+.steps i{flex:1;height:5px;border-radius:9px;background:var(--line);transition:background .2s}
+.steps i.on{background:var(--gold)}
+.stepttl{font-size:12.5px;color:var(--gold);letter-spacing:.12em;text-transform:uppercase;font-weight:500;margin-bottom:12px}
+.step{display:none}.step.on{display:block}
+.nav{display:flex;gap:10px;margin-top:20px}
+.nav button{margin:0!important}
+button.ghost{background:transparent!important;color:var(--navy)!important;border:1px solid var(--navy)!important;width:auto!important;padding:14px 22px!important}
+.quizlink{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;color:var(--navy);text-decoration:none;margin-bottom:18px}
+.quizlink b{color:var(--gold);font-weight:500}
+.ex{display:inline-block;font-size:12px;color:var(--gold);background:var(--cream);border:1px solid var(--line);border-radius:99px;padding:1px 10px;margin-left:6px;font-weight:400}
+.zbtn{display:block;width:100%;margin:6px 0;padding:15px 22px;border-radius:99px;font:inherit;font-weight:500;font-size:16px;background:var(--gold);color:#fff;border:0;cursor:pointer}
+.cta a.s2{display:inline-block;margin:6px;color:var(--navy);font-size:14px;text-decoration:underline;padding:6px}
+.story p{font-size:14.5px}.story h2{font-size:20px}
 </style>
 </head>
 <body>
@@ -99,33 +122,48 @@ button.main:hover{background:#2c4a66}button.main:active{transform:scale(.99)}
   <div class="head"><img class="mini" src="data:image/jpeg;base64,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" alt="Ngô Ngọc Kiên"><div class="who"><b>Ngô Ngọc Kiên</b>Chuyên gia bảo hiểm nhân thọ</div></div>
   <div class="eyebrow">Công cụ tham khảo · miễn phí</div>
   <h1>Gia đình anh/chị cần bảo vệ bao nhiêu?</h1>
-  <p class="lead">Trả lời vài câu đơn giản, anh/chị sẽ có một con số tham khảo để hình dung: nếu một ngày người trụ cột không còn thu nhập, gia đình cần bao nhiêu để sống ổn định và con cái học hành đến nơi đến chốn.</p>
+  <p class="lead">Ba bước, khoảng một phút. Anh/chị sẽ có một con số tham khảo nếu người trụ cột không còn thu nhập.</p>
+  <a class="quizlink" href="#trac-nghiem"><span>Chưa muốn tính số? Thử <b>trắc nghiệm vui 1 phút</b></span><span>→</span></a>
 
   <form id="f" class="card" onsubmit="return false">
-    <h2>Thông tin gia đình</h2>
-    <p class="sub">Nhập số ước chừng là được. Mọi số liệu chỉ tính ngay trên máy anh/chị, không gửi đi đâu.</p>
-    <div class="grid">
-      <div class="field"><label for="income">Thu nhập hằng tháng của trụ cột<small>Sau thuế, ổn định</small></label><input type="number" id="income" min="0" step="any" value="30" inputmode="decimal"><span class="unit">triệu</span></div>
-      <div class="field"><label for="expense">Chi phí sinh hoạt cả nhà mỗi tháng<small>Ăn ở, đi lại, hóa đơn, chưa gồm học phí</small></label><input type="number" id="expense" min="0" step="any" value="20" inputmode="decimal"><span class="unit">triệu</span></div>
-      <div class="field"><label for="years">Số năm cần gia đình ổn định<small>Thường tính đến khi con tự lập</small></label><input type="number" id="years" min="1" max="40" step="1" value="10" inputmode="numeric"><span class="unit">năm</span></div>
-      <div class="field"><label for="debt">Tổng khoản nợ đang gánh<small>Vay nhà, xe, kinh doanh, thẻ…</small></label><input type="number" id="debt" min="0" step="any" value="1000" inputmode="decimal"><span class="unit">triệu</span></div>
-      <div class="field"><label for="kids">Số con đang phụ thuộc</label><input type="number" id="kids" min="0" max="8" step="1" value="2" inputmode="numeric"><span class="unit">bé</span></div>
-      <div class="field"><label for="edu">Chi phí học mỗi bé mỗi năm<small>Học phí, học thêm, đồ dùng</small></label><input type="number" id="edu" min="0" step="any" value="40" inputmode="decimal"><span class="unit">triệu</span></div>
-      <div class="field"><label for="eduYears">Số năm học còn lại của mỗi bé<small>Ví dụ còn 12 năm đến hết đại học</small></label><input type="number" id="eduYears" min="0" max="25" step="1" value="12" inputmode="numeric"><span class="unit">năm</span></div>
-      <div class="field"><label for="assets">Tài sản sẵn có để dùng cho gia đình<small>Tiết kiệm, quỹ dự phòng, bảo hiểm đã có…</small></label><input type="number" id="assets" min="0" step="any" value="500" inputmode="decimal"><span class="unit">triệu</span></div>
-    </div>
-    <details class="adv">
-      <summary>Tùy chọn nâng cao: tuổi, nghỉ hưu, lạm phát</summary>
-      <p class="sub">Không bắt buộc. Nếu điền tuổi và tuổi nghỉ hưu, số năm cần ổn định sẽ tự tính theo đó.</p>
+    <div class="steps" id="steps"><i class="on"></i><i></i><i></i></div>
+    <p class="sub" style="margin-bottom:6px">Các số đang điền sẵn chỉ là <b>ví dụ</b>. Anh/chị sửa thành số của gia đình mình. Mọi số liệu chỉ tính ngay trên máy, không gửi đi đâu.</p>
+    <div class="step on" data-s="1">
+      <div class="stepttl">Bước 1/3 · Thu nhập và chi tiêu</div>
       <div class="grid">
-        <div class="field"><label for="ageDad">Tuổi bố</label><input type="number" id="ageDad" min="18" max="90" step="1" placeholder="Ví dụ 38" inputmode="numeric"><span class="unit">tuổi</span></div>
-        <div class="field"><label for="ageMom">Tuổi mẹ</label><input type="number" id="ageMom" min="18" max="90" step="1" placeholder="Ví dụ 36" inputmode="numeric"><span class="unit">tuổi</span></div>
-        <div class="field"><label for="earner">Ai là trụ cột chính?</label><select id="earner"><option value="dad">Bố</option><option value="mom">Mẹ</option></select></div>
-        <div class="field"><label for="retire">Tuổi nghỉ hưu dự kiến của trụ cột</label><input type="number" id="retire" min="40" max="80" step="1" value="60" inputmode="numeric"><span class="unit">tuổi</span></div>
-        <div class="field"><label for="infl">Lạm phát mỗi năm<small>Mặc định 4%, anh/chị tự chỉnh</small></label><input type="number" id="infl" min="0" max="20" step="0.5" value="4" inputmode="decimal"><span class="unit">%</span></div>
+        <div class="field"><label for="income">Thu nhập hằng tháng của trụ cột<small>Sau thuế. Dùng để so sánh với quy tắc ước lượng nhanh</small></label><input type="number" id="income" min="0" step="any" value="30" inputmode="decimal"><span class="unit">triệu</span></div>
+        <div class="field"><label for="spouse">Thu nhập hằng tháng của người còn lại<small>Nhập 0 nếu không đi làm. Phần này giúp giảm chi phí gia đình phải lo</small></label><input type="number" id="spouse" min="0" step="any" value="0" inputmode="decimal"><span class="unit">triệu</span></div>
+        <div class="field"><label for="expense">Chi phí sinh hoạt cả nhà mỗi tháng<small>Ăn ở, đi lại, hóa đơn, chưa gồm học phí</small></label><input type="number" id="expense" min="0" step="any" value="20" inputmode="decimal"><span class="unit">triệu</span></div>
+        <div class="field"><label for="years">Số năm cần gia đình ổn định<small>Thường tính đến khi con tự lập</small></label><input type="number" id="years" min="1" max="40" step="1" value="12" inputmode="numeric"><span class="unit">năm</span></div>
       </div>
-    </details>
-    <button class="main" id="go">Xem con số tham khảo</button>
+    </div>
+    <div class="step" data-s="2">
+      <div class="stepttl">Bước 2/3 · Con cái</div>
+      <div class="grid">
+        <div class="field"><label for="kids">Số con đang phụ thuộc</label><input type="number" id="kids" min="0" max="8" step="1" value="2" inputmode="numeric"><span class="unit">bé</span></div>
+        <div class="field"><label for="edu">Chi phí học mỗi bé mỗi năm<small>Học phí, học thêm, đồ dùng</small></label><input type="number" id="edu" min="0" step="any" value="40" inputmode="decimal"><span class="unit">triệu</span></div>
+        <div class="field"><label for="eduYears">Số năm học còn lại của mỗi bé<small>Ví dụ còn 12 năm đến hết đại học</small></label><input type="number" id="eduYears" min="0" max="25" step="1" value="12" inputmode="numeric"><span class="unit">năm</span></div>
+      </div>
+    </div>
+    <div class="step" data-s="3">
+      <div class="stepttl">Bước 3/3 · Nợ và tài sản</div>
+      <div class="grid">
+        <div class="field"><label for="debt">Tổng khoản nợ đang gánh<small>Vay nhà, xe, kinh doanh, thẻ…</small></label><input type="number" id="debt" min="0" step="any" value="1000" inputmode="decimal"><span class="unit">triệu</span></div>
+        <div class="field"><label for="assets">Tài sản sẵn có để dùng cho gia đình<small>Tiết kiệm, quỹ dự phòng, bảo hiểm đã có…</small></label><input type="number" id="assets" min="0" step="any" value="500" inputmode="decimal"><span class="unit">triệu</span></div>
+      </div>
+      <details class="adv">
+        <summary>Tùy chọn nâng cao: tuổi, nghỉ hưu, lạm phát</summary>
+        <p class="sub">Không bắt buộc. Nếu điền tuổi và tuổi nghỉ hưu, số năm cần ổn định sẽ tự tính theo đó.</p>
+        <div class="grid">
+          <div class="field"><label for="ageDad">Tuổi bố</label><input type="number" id="ageDad" min="18" max="90" step="1" placeholder="Ví dụ 38" inputmode="numeric"><span class="unit">tuổi</span></div>
+          <div class="field"><label for="ageMom">Tuổi mẹ</label><input type="number" id="ageMom" min="18" max="90" step="1" placeholder="Ví dụ 36" inputmode="numeric"><span class="unit">tuổi</span></div>
+          <div class="field"><label for="earner">Ai là trụ cột chính?</label><select id="earner"><option value="dad">Bố</option><option value="mom">Mẹ</option></select></div>
+          <div class="field"><label for="retire">Tuổi nghỉ hưu dự kiến của trụ cột</label><input type="number" id="retire" min="40" max="80" step="1" value="60" inputmode="numeric"><span class="unit">tuổi</span></div>
+          <div class="field"><label for="infl">Lạm phát mỗi năm<small>Mặc định 4%, anh/chị tự chỉnh</small></label><input type="number" id="infl" min="0" max="20" step="0.5" value="4" inputmode="decimal"><span class="unit">%</span></div>
+        </div>
+      </details>
+    </div>
+    <div class="nav"><button class="main ghost" id="back" type="button" style="display:none">Quay lại</button><button class="main" id="go" type="button">Tiếp tục</button></div>
   </form>
 
   <section id="result">
@@ -149,16 +187,23 @@ button.main:hover{background:#2c4a66}button.main:active{transform:scale(.99)}
       <p>Con số chưa tính lãi suất tiền gửi hay thay đổi cuộc sống. Mỗi gia đình mỗi khác, nên đây chỉ là điểm bắt đầu để trò chuyện, không phải kết luận.</p>
     </div>
 
+    <div class="card story">
+      <div class="eyebrow">Một câu chuyện có thật</div>
+      <h2 style="margin-top:6px">Gãy chân nằm viện, gia đình nhẹ gánh hơn</h2>
+      <p>Cuối năm 2025, một khách hàng của mình bị gãy chân và phải nằm viện. Viện phí hết khoảng <b>3,3 triệu đồng</b>.</p>
+      <p>Theo hợp đồng bảo hiểm mà khách đã tham gia từ trước, tổng số tiền chi trả là <b>hơn 19 triệu đồng</b>, gồm 15 triệu quyền lợi tai nạn, 3,3 triệu viện phí và 800 nghìn tiền nằm viện.</p>
+      <p>Mình kể lại không phải để nói ai cũng sẽ nhận được như vậy. Mỗi hợp đồng có điều khoản riêng, mỗi trường hợp mỗi khác. Mình kể để thấy rằng: một biến cố nhỏ cũng có thể tốn kém hơn mình nghĩ, và có sự chuẩn bị trước thì gia đình bớt lo hơn.</p>
+      <p class="hint">Đã ẩn danh khách hàng. Câu chuyện được chia sẻ trên trang Facebook cá nhân của Ngọc Kiên. Ý kiến cá nhân, không đại diện công ty nào, không phải lời hứa về quyền lợi.</p>
+    </div>
     <div class="card cta">
-      <h2>Nhận file PDF kế hoạch bảo vệ gia đình của riêng anh/chị</h2>
-      <p class="sub">Con số ở trên đã xem miễn phí, không cần để lại thông tin. Nếu anh/chị muốn xem bảng phân tích chi tiết và gợi ý cách lấp khoảng thiếu hụt, nhắn Zalo hoặc Messenger, mình gửi bản PDF miễn phí.</p>
+      <h2>Nhận kế hoạch bảo vệ gia đình qua Zalo</h2>
+      <p class="sub">Con số ở trên đã xem miễn phí, không cần để lại thông tin. Nếu anh/chị muốn xem bảng phân tích chi tiết và gợi ý cách lấp khoảng thiếu hụt, bấm nút dưới đây. Tin nhắn có sẵn con số vừa tính sẽ được sao chép, anh/chị chỉ cần dán và gửi.</p>
       <div class="msgbox" id="msgBox"></div>
-      <button class="s" id="copyBtn" type="button">Sao chép nội dung tin nhắn</button>
-      <div><a class="p" id="lnkInbox" href="#" target="_blank" rel="noopener">Nhắn Messenger</a>
-      <a class="p" id="lnkZalo" href="#" target="_blank" rel="noopener">Nhắn Zalo</a>
-      <a class="s" id="lnkBook" href="#" target="_blank" rel="noopener">Hoặc đặt lịch trò chuyện</a></div>
+      <button class="zbtn" id="zaloBtn" type="button">Nhận kế hoạch qua Zalo</button>
+      <div><a class="s2" id="lnkInbox" href="#" target="_blank" rel="noopener">Hoặc nhắn Messenger</a>
+      <a class="s2" id="lnkBook" href="#" target="_blank" rel="noopener">Hoặc đặt lịch trò chuyện</a></div>
       <div id="ctaMsg"></div>
-      <p class="hint">Mình chỉ liên hệ một lần để gửi file và giải đáp nếu anh/chị cần. Không gọi dồn, không làm phiền. Dán nội dung trên vào tin nhắn để mình biết con số anh/chị vừa tính.</p>
+      <p class="hint">Mình chỉ liên hệ một lần để gửi file và giải đáp nếu anh/chị cần. Không gọi dồn, không làm phiền.</p>
     </div>
   </section>
 
@@ -182,6 +227,14 @@ button.main:hover{background:#2c4a66}button.main:active{transform:scale(.99)}
       <p class="hint">Mọi nội dung là ý kiến cá nhân của mình, không đại diện cho bất kỳ công ty nào.</p>
       <a class="p" style="display:inline-block;margin-top:8px;padding:12px 22px;border-radius:99px;background:var(--gold);color:#fff;text-decoration:none;font-weight:500" href="https://www.facebook.com/Nn.Kien" target="_blank" rel="noopener">Trang Facebook cá nhân</a>
     </div>
+    <div class="card story">
+      <div class="eyebrow">Một câu chuyện có thật</div>
+      <h2 style="margin-top:6px">Gãy chân nằm viện, gia đình nhẹ gánh hơn</h2>
+      <p>Cuối năm 2025, một khách hàng của mình bị gãy chân và phải nằm viện. Viện phí hết khoảng <b>3,3 triệu đồng</b>.</p>
+      <p>Theo hợp đồng bảo hiểm mà khách đã tham gia từ trước, tổng số tiền chi trả là <b>hơn 19 triệu đồng</b>, gồm 15 triệu quyền lợi tai nạn, 3,3 triệu viện phí và 800 nghìn tiền nằm viện.</p>
+      <p>Mình kể lại không phải để nói ai cũng sẽ nhận được như vậy. Mỗi hợp đồng có điều khoản riêng, mỗi trường hợp mỗi khác. Mình kể để thấy rằng: một biến cố nhỏ cũng có thể tốn kém hơn mình nghĩ, và có sự chuẩn bị trước thì gia đình bớt lo hơn.</p>
+      <p class="hint">Đã ẩn danh khách hàng. Câu chuyện được chia sẻ trên trang Facebook cá nhân của Ngọc Kiên. Ý kiến cá nhân, không đại diện công ty nào, không phải lời hứa về quyền lợi.</p>
+    </div>
   </div>
   <p class="disc">Công cụ chỉ mang tính tham khảo giáo dục, không phải lời khuyên tài chính hay cam kết lợi ích nào. Quan điểm trong trang là ý kiến cá nhân của Ngọc Kiên, không đại diện cho bất kỳ công ty nào. Trang không thu thập hay lưu thông tin của anh/chị.</p>
 </div>
@@ -191,9 +244,16 @@ button.main:hover{background:#2c4a66}button.main:active{transform:scale(.99)}
 // ====== Anh Kiên gắn link ở đây ======
 var LINK_INBOX = "https://m.me/Nn.Kien";   // ví dụ: https://m.me/ten-fanpage
 var LINK_ZALO = "https://zalo.me/0934013886";    // ví dụ: https://zalo.me/số-điện-thoại
+var GOATCOUNTER = ""; // Đo lường ẩn danh (miễn phí): tạo tài khoản ở goatcounter.com rồi điền tên vào đây, ví dụ "ongchubaohiem". Để trống = không đo.
 var LINK_BOOKING = ""; // ví dụ: link Calendly / Zalo / Google Form
 // =====================================
 var $=function(i){return document.getElementById(i)};
+function track(ev){try{if(GOATCOUNTER&&window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'event/'+ev,title:ev,event:true})}catch(e){}}
+if(GOATCOUNTER){
+  window.goatcounter={no_onload:false};
+  var gs=document.createElement('script');gs.async=true;gs.src='https://gc.zgo.at/count.js';gs.setAttribute('data-goatcounter','https://'+GOATCOUNTER+'.goatcounter.com/count');document.head.appendChild(gs);
+  var dp=document.querySelector('.disc');if(dp)dp.textContent='Công cụ chỉ mang tính tham khảo giáo dục, không phải lời khuyên tài chính hay cam kết lợi ích nào. Quan điểm trong trang là ý kiến cá nhân của Ngọc Kiên, không đại diện cho bất kỳ công ty nào. Các số anh/chị nhập không được gửi đi hay lưu lại. Trang chỉ đếm ẩn danh số lượt vào, số lượt tính xong và số lượt bấm nút liên hệ, không dùng cookie, không ghi nhận danh tính.';
+}
 function num(id){var v=parseFloat($(id).value);return isFinite(v)&&v>0?v:0}
 function fmt(m){ // m: triệu đồng
   var a=Math.abs(m);
@@ -203,18 +263,19 @@ function fmt(m){ // m: triệu đồng
 function setLink(el,url,label){
   if(url){el.href=url}else{el.style.display='none'}
 }
-setLink($('lnkInbox'),LINK_INBOX,'inbox');setLink($('lnkZalo'),LINK_ZALO,'Zalo');setLink($('lnkBook'),LINK_BOOKING,'đặt lịch');
+setLink($('lnkInbox'),LINK_INBOX,'inbox');$('lnkInbox').addEventListener('click',function(){track('bam-messenger')});setLink($('lnkBook'),LINK_BOOKING,'đặt lịch');
 
 function calc(){
   var income=num('income'),exp=num('expense'),yrs=num('years'),debt=num('debt'),
-      kids=num('kids'),edu=num('edu'),ey=num('eduYears'),assets=num('assets');
+      kids=num('kids'),edu=num('edu'),ey=num('eduYears'),assets=num('assets'),sp=num('spouse');
   var ad=num('ageDad'),am=num('ageMom'),ret=num('retire'),r=num('infl')/100;
   var ea=$('earner').value==='mom'?am:ad, note='';
   if(ea>0&&ret>ea){yrs=Math.round(ret-ea);note='Số năm cần ổn định lấy theo tuổi nghỉ hưu của trụ cột: còn khoảng <b>'+yrs+' năm</b>.'}
   var other=$('earner').value==='mom'?ad:am;
   if(other>0&&other<60)note+=(note?' ':'')+'Người ở lại còn khoảng <b>'+(60-other)+' năm</b> nữa mới tới tuổi 60.';
   var living=0,school=0,t;
-  for(t=0;t<yrs;t++)living+=exp*12*Math.pow(1+r,t);
+  var netExp=Math.max(0,exp-sp);
+  for(t=0;t<yrs;t++)living+=netExp*12*Math.pow(1+r,t);
   var perKid=0;for(t=0;t<ey;t++)perKid+=edu*Math.pow(1+r,t);
   school=kids*perKid;
   var reserve=exp*6;
@@ -239,10 +300,14 @@ function calc(){
   $('bar').innerHTML=bar;$('legend').innerHTML=leg;
   var rule=income*12*10;
   $('compare').innerHTML='Để so sánh: một quy tắc ước lượng nhanh hay được nhắc là khoảng <b>10 lần thu nhập năm</b>, tức khoảng <b>'+fmt(rule)+'</b> với thu nhập của anh/chị. Hai cách tính cho kết quả khác nhau là bình thường, vì cách tính ở trên bám theo nhu cầu thật của gia đình mình.';
+  if(sp>0)note+=(note?' ':'')+'Đã trừ thu nhập của người còn lại ('+fmt(sp)+'/tháng) khỏi chi phí sinh hoạt phải lo.';
+  if(yrs<ey&&kids>0)note+=(note?' ':'')+'Lưu ý: số năm ổn định ('+yrs+') ngắn hơn số năm học còn lại của con ('+ey+').';
   if(r>0)note+=(note?' ':'')+'Đã tính lạm phát <b>'+(r*100)+'%/năm</b> cho sinh hoạt và học phí (giá của các năm sau).';
+  if(exp>0&&need>0){var yy=Math.round(need/(exp*12)*10)/10;$('compare').innerHTML='Dễ hình dung: số này tương đương khoảng <b>'+yy.toLocaleString('vi-VN')+' năm</b> chi phí sinh hoạt của cả nhà ở mức hiện nay.<br><br>'+$('compare').innerHTML}
   $('compare').innerHTML+=note?'<div class="hint">'+note+'</div>':'';
-  var msg='Chào anh Kiên, em vừa tính trên web: mức bảo vệ tham khảo cho gia đình khoảng '+fmt(need)+' (sinh hoạt '+yrs+' năm, '+kids+' bé, nợ '+fmt(debt)+'). Anh gửi em bản PDF kế hoạch bảo vệ gia đình nhé.';
+  var msg='Chào anh Kiên, mình vừa tính trên web của anh: mức bảo vệ tham khảo cho gia đình mình khoảng '+fmt(need)+' (sinh hoạt '+yrs+' năm, '+kids+' bé, nợ '+fmt(debt)+'). Anh gửi mình bản kế hoạch bảo vệ gia đình nhé.';
   $('msgBox').textContent=msg;window._msg=msg;
+  track('tinh-xong');
   $('result').style.display='block';
   $('result').scrollIntoView({behavior:'smooth',block:'start'});
 }
@@ -298,9 +363,21 @@ function showTab(n){
 [['Calc','tinh'],['Quiz','trac-nghiem'],['About','gioi-thieu']].forEach(function(p){$('tab'+p[0]+'Btn').addEventListener('click',function(){location.hash=p[1]})});
 window.addEventListener('hashchange',function(){showTab(location.hash.slice(1))});
 showTab(location.hash.slice(1));
-$('go').addEventListener('click',calc);
-$('copyBtn').addEventListener('click',function(){
-  var done=function(ok){$('ctaMsg').textContent=ok?'Đã sao chép. Anh/chị dán vào tin nhắn nhé.':'Chưa sao chép được, anh/chị bôi đen nội dung ở khung trên rồi sao chép nhé.'};
+var step=1;
+function showStep(n){
+  step=n;
+  document.querySelectorAll('.step').forEach(function(e){e.className='step'+(+e.getAttribute('data-s')===n?' on':'')});
+  document.querySelectorAll('#steps i').forEach(function(e,i){e.className=i<n?'on':''});
+  $('back').style.display=n>1?'block':'none';
+  $('go').textContent=n<3?'Tiếp tục':'Xem con số tham khảo';
+  if(n<3)$('f').scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('go').addEventListener('click',function(){if(step<3)showStep(step+1);else calc()});
+$('back').addEventListener('click',function(){if(step>1)showStep(step-1)});
+$('zaloBtn').addEventListener('click',function(){
+  track('bam-zalo');
+  var open=function(){if(LINK_ZALO)window.open(LINK_ZALO,'_blank','noopener')};
+  var done=function(ok){$('ctaMsg').textContent=ok?'Đã sao chép tin nhắn. Zalo đang mở, anh/chị chỉ cần dán và gửi nhé.':'Chưa tự sao chép được. Anh/chị bôi đen nội dung ở khung trên, sao chép rồi dán vào Zalo nhé.';open()};
   try{navigator.clipboard.writeText(window._msg||'').then(function(){done(true)},function(){done(false)})}catch(e){done(false)}
 });
 </script>
