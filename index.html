@@ -27,7 +27,7 @@ h1{font-family:'Playfair Display',serif;font-weight:600;font-size:clamp(28px,5vw
 .card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 10px 30px rgba(34,58,82,.06);margin-bottom:20px}
 .card h2{font-family:'Playfair Display',serif;font-size:20px;margin:0 0 4px;color:var(--navy);font-weight:500}
 .card p.sub{margin:0 0 16px;color:var(--mute);font-size:14px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
 @media(max-width:560px){.grid{grid-template-columns:1fr}}
 label{display:block;font-size:14px;font-weight:500;margin-bottom:6px}
 label small{display:block;font-weight:300;color:var(--mute);font-size:12.5px}
@@ -113,7 +113,16 @@ button.ghost{background:transparent!important;color:var(--navy)!important;border
 .zbtn{display:block;width:100%;margin:6px 0;padding:15px 22px;border-radius:99px;font:inherit;font-weight:500;font-size:16px;background:var(--gold);color:#fff;border:0;cursor:pointer}
 .cta a.s2{display:inline-block;margin:6px;color:var(--navy);font-size:14px;text-decoration:underline;padding:6px}
 .story p{font-size:14.5px}.story h2{font-size:20px}
-input[type=range]{width:100%;margin:10px 0 0;accent-color:var(--gold);height:22px}
+input[type=range]{width:100%;margin:10px 0 0;accent-color:var(--gold);height:22px;-webkit-appearance:none;appearance:none;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:9px;background:var(--line)}
+input[type=range]::-moz-range-track{height:5px;border-radius:9px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--gold);border:2px solid #fff;box-shadow:0 1px 4px rgba(34,58,82,.3);margin-top:-8px}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--gold);border:2px solid #fff;box-shadow:0 1px 4px rgba(34,58,82,.3)}
+.nav .ghost{white-space:nowrap;flex:0 0 auto}.nav #go{flex:1}
+#errMsg{display:none;color:#a4472f;background:#fbeee9;border:1px solid #efd2c8;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:14px}
+.about .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.about .links a{display:inline-block;padding:11px 20px;border-radius:99px;text-decoration:none;font-weight:500;font-size:14.5px;border:1px solid var(--navy);color:var(--navy)}
+.about .links a.fill{background:var(--gold);border-color:var(--gold);color:#fff}
 .field.hasr .unit{bottom:44px}
 </style>
 </head>
@@ -165,7 +174,7 @@ input[type=range]{width:100%;margin:10px 0 0;accent-color:var(--gold);height:22p
         </div>
       </details>
     </div>
-    <div class="nav"><button class="main ghost" id="back" type="button" style="display:none">Quay lại</button><button class="main" id="go" type="button">Tiếp tục</button></div>
+    <div id="errMsg" role="alert"></div><div class="nav"><button class="main ghost" id="back" type="button" style="display:none">Quay lại</button><button class="main" id="go" type="button">Tiếp tục</button></div>
   </form>
 
   <section id="result">
@@ -228,6 +237,7 @@ input[type=range]{width:100%;margin:10px 0 0;accent-color:var(--gold);height:22p
       <ul class="vals"><li>Nói thẳng, không hứa chắc điều gì.</li><li>Tôn trọng quyết định của từng gia đình.</li><li>Không chia sẻ thông tin của khách khi chưa được đồng ý.</li></ul>
       <p class="hint">Mọi nội dung là ý kiến cá nhân của mình, không đại diện cho bất kỳ công ty nào.</p>
       <a class="p" style="display:inline-block;margin-top:8px;padding:12px 22px;border-radius:99px;background:var(--gold);color:#fff;text-decoration:none;font-weight:500" href="https://www.facebook.com/Nn.Kien" target="_blank" rel="noopener">Trang Facebook cá nhân</a>
+      <div class="links"><a class="fill" href="https://zalo.me/0934013886" target="_blank" rel="noopener">Nhắn Zalo</a><a href="https://m.me/Nn.Kien" target="_blank" rel="noopener">Nhắn Messenger</a><a href="https://www.facebook.com/profile.php?id=61594242210307" target="_blank" rel="noopener">Fanpage Ông Chú Bảo Hiểm</a><a href="https://www.tiktok.com/@ngoc_kien_aia" target="_blank" rel="noopener">TikTok</a></div>
     </div>
     <div class="card story">
       <div class="eyebrow">Một câu chuyện có thật</div>
@@ -246,7 +256,7 @@ input[type=range]{width:100%;margin:10px 0 0;accent-color:var(--gold);height:22p
 // ====== Anh Kiên gắn link ở đây ======
 var LINK_INBOX = "https://m.me/Nn.Kien";   // ví dụ: https://m.me/ten-fanpage
 var LINK_ZALO = "https://zalo.me/0934013886";    // ví dụ: https://zalo.me/số-điện-thoại
-var GOATCOUNTER = ""; // Đo lường ẩn danh (miễn phí): tạo tài khoản ở goatcounter.com rồi điền tên vào đây, ví dụ "ongchubaohiem". Để trống = không đo.
+var GOATCOUNTER = "kiennn"; // Đo lường ẩn danh (miễn phí): tạo tài khoản ở goatcounter.com rồi điền tên vào đây, ví dụ "ongchubaohiem". Để trống = không đo.
 var LINK_BOOKING = ""; // ví dụ: link Calendly / Zalo / Google Form
 // =====================================
 var $=function(i){return document.getElementById(i)};
@@ -267,7 +277,20 @@ function setLink(el,url,label){
 }
 setLink($('lnkInbox'),LINK_INBOX,'inbox');$('lnkInbox').addEventListener('click',function(){track('bam-messenger')});setLink($('lnkBook'),LINK_BOOKING,'đặt lịch');
 
+function validate(){
+  var bad=null,ids=['income','spouse','expense','years','kids','edu','eduYears','debt','assets'],i,e,v;
+  for(i=0;i<ids.length;i++){e=$(ids[i]);if(e.value!==''&&parseFloat(e.value)<0){return 'Có ô đang nhập số âm. Anh/chị kiểm tra lại giúp mình nhé.'}}
+  if(!(parseFloat($('income').value)>0))return 'Anh/chị nhập giúp thu nhập hằng tháng của trụ cột (lớn hơn 0) để có con số so sánh nhé.';
+  if(!(parseFloat($('expense').value)>0))return 'Anh/chị nhập giúp chi phí sinh hoạt hằng tháng (lớn hơn 0) nhé.';
+  var ad=parseFloat($('ageDad').value)||0,am=parseFloat($('ageMom').value)||0,ret=parseFloat($('retire').value)||0,ea=$('earner').value==='mom'?am:ad;
+  if(!(ea>0&&ret>ea)){v=parseFloat($('years').value);if(!(v>=1&&v<=40))return 'Số năm cần gia đình ổn định cần từ 1 đến 40 năm.'}
+  if(parseFloat($('kids').value)>0){if(!(parseFloat($('eduYears').value)>0))return 'Anh/chị có con đang phụ thuộc, nhập giúp số năm học còn lại của mỗi bé nhé. Nếu chưa có con, đặt số con là 0.'}
+  return null;
+}
 function calc(){
+  var er=validate(),em=$('errMsg');
+  if(er){em.textContent=er;em.style.display='block';return}
+  em.style.display='none';
   var income=num('income'),exp=num('expense'),yrs=num('years'),debt=num('debt'),
       kids=num('kids'),edu=num('edu'),ey=num('eduYears'),assets=num('assets'),sp=num('spouse');
   var ad=num('ageDad'),am=num('ageMom'),ret=num('retire'),r=num('infl')/100;
@@ -347,7 +370,7 @@ var lastType='A';
 function showR(){
   var best='A';['A','B','C','D'].forEach(function(k){if(qs[k]>qs[best])best=k});lastType=best;var r=RT[best];
   $('quizCard').style.display='none';var el=$('quizResult');el.style.display='block';
-  el.innerHTML='<div class="art">'+r.i+'</div><div class="qn">Bạn là</div><h2></h2><p class="d"></p><p class="g hint"></p><div class="acts"><button type="button" class="p" id="qGo">Xem mức bảo vệ tham khảo</button><button type="button" class="s" id="qShare">Sao chép để chia sẻ</button><button type="button" class="s" id="qAgain">Làm lại</button></div><div class="hint" id="qMsg"></div><p class="hint">Trắc nghiệm chỉ mang tính giải trí. Ý kiến cá nhân của Ngọc Kiên, không đại diện công ty nào.</p>';
+  el.innerHTML='<div class="art">'+r.i+'</div><div class="qn">Bạn là</div><h2></h2><p class="d"></p><p class="g hint"></p><div class="acts"><button type="button" class="p" id="qGo">Xem mức bảo vệ tham khảo</button><button type="button" class="s" id="qShare">Sao chép để chia sẻ</button><button type="button" class="s" id="qAgain">Làm lại</button></div><div class="links" style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:6px"><a class="s2" href="https://m.me/Nn.Kien" target="_blank" rel="noopener" style="color:var(--navy);font-size:14px;text-decoration:underline;padding:6px">Muốn trò chuyện thêm? Nhắn Messenger</a><a class="s2" href="https://www.tiktok.com/@ngoc_kien_aia" target="_blank" rel="noopener" style="color:var(--navy);font-size:14px;text-decoration:underline;padding:6px">Theo dõi TikTok</a><a class="s2" href="https://www.facebook.com/profile.php?id=61594242210307" target="_blank" rel="noopener" style="color:var(--navy);font-size:14px;text-decoration:underline;padding:6px">Theo dõi fanpage</a></div><div class="hint" id="qMsg"></div><p class="hint">Trắc nghiệm chỉ mang tính giải trí. Ý kiến cá nhân của Ngọc Kiên, không đại diện công ty nào.</p>';
   el.querySelector('h2').textContent=r.n;el.querySelector('.d').textContent=r.d;el.querySelector('.g').textContent=r.g;
   $('qGo').addEventListener('click',function(){location.hash='tinh'});
   $('qAgain').addEventListener('click',function(){qi=0;qs={A:0,B:0,C:0,D:0};el.style.display='none';$('quizCard').style.display='block';renderQ()});
@@ -373,6 +396,7 @@ showTab(location.hash.slice(1));
   r.addEventListener('input',function(){n.value=r.value});
   n.addEventListener('input',function(){r.value=n.value||0});
 });
+document.querySelectorAll('input[type=number]').forEach(function(n){n.addEventListener('wheel',function(){if(document.activeElement===n)n.blur()},{passive:true})});
 var step=1;
 function showStep(n){
   step=n;
@@ -382,7 +406,13 @@ function showStep(n){
   $('go').textContent=n<3?'Tiếp tục':'Xem con số tham khảo';
   if(n<3)$('f').scrollIntoView({behavior:'smooth',block:'start'});
 }
-$('go').addEventListener('click',function(){if(step<3)showStep(step+1);else calc()});
+$('go').addEventListener('click',function(){if(step<3){if(step===1){var er=validate1();if(er){$('errMsg').textContent=er;$('errMsg').style.display='block';return}}$('errMsg').style.display='none';showStep(step+1)}else calc()});
+function validate1(){
+  if(parseFloat($('income').value)<0||parseFloat($('spouse').value)<0||parseFloat($('expense').value)<0)return 'Có ô đang nhập số âm. Anh/chị kiểm tra lại giúp mình nhé.';
+  if(!(parseFloat($('income').value)>0))return 'Anh/chị nhập giúp thu nhập hằng tháng của trụ cột (lớn hơn 0) nhé.';
+  if(!(parseFloat($('expense').value)>0))return 'Anh/chị nhập giúp chi phí sinh hoạt hằng tháng (lớn hơn 0) nhé.';
+  return null;
+}
 $('back').addEventListener('click',function(){if(step>1)showStep(step-1)});
 $('zaloBtn').addEventListener('click',function(){
   track('bam-zalo');
