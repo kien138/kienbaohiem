@@ -138,7 +138,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 
   <form id="f" class="card" onsubmit="return false">
     <div class="steps" id="steps"><i class="on"></i><i></i><i></i></div>
-    <p class="sub" style="margin-bottom:6px">Các số đang điền sẵn chỉ là <b>ví dụ</b>. Anh/chị sửa thành số của gia đình mình. Mọi số liệu chỉ tính ngay trên máy, không gửi đi đâu.</p>
+    <p class="sub" style="margin-bottom:6px">Các số đang điền sẵn chỉ là <b>ví dụ</b>. Anh/chị sửa thành số của gia đình mình. Mọi số liệu chỉ tính ngay trên máy của anh/chị. Chỉ khi anh/chị tích đồng ý ở bước cuối, các con số mới được gửi tới anh Kiên.</p>
     <div class="step on" data-s="1">
       <div class="stepttl">Bước 1/3 · Thu nhập và chi tiêu</div>
       <div class="grid">
@@ -204,11 +204,13 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
       <p>Cuối năm 2025, một khách hàng của mình bị gãy chân và phải nằm viện. Viện phí hết khoảng <b>3,3 triệu đồng</b>.</p>
       <p>Theo hợp đồng bảo hiểm mà khách đã tham gia từ trước, tổng số tiền chi trả là <b>hơn 19 triệu đồng</b>, gồm 15 triệu quyền lợi tai nạn, 3,3 triệu viện phí và 800 nghìn tiền nằm viện.</p>
       <p>Mình kể lại không phải để nói ai cũng sẽ nhận được như vậy. Mỗi hợp đồng có điều khoản riêng, mỗi trường hợp mỗi khác. Mình kể để thấy rằng: một biến cố nhỏ cũng có thể tốn kém hơn mình nghĩ, và có sự chuẩn bị trước thì gia đình bớt lo hơn.</p>
+      <figure style="margin:16px 0 4px"><a href="chi-tra.jpg" target="_blank" rel="noopener"><img src="chi-tra.jpg" alt="Hình ảnh hồ sơ chi trả đã che thông tin cá nhân: thư thông báo và email xác nhận số tiền chi trả" style="width:100%;border-radius:12px;border:1px solid var(--line);display:block" loading="lazy"></a><figcaption class="hint" style="margin-top:6px">Hình trích từ bài đăng ngày 26/12/2025 trên Facebook cá nhân Ngọc Kiên. Đã che thông tin cá nhân. Bấm vào hình để xem lớn.</figcaption></figure>
       <p class="hint">Đã ẩn danh khách hàng. Câu chuyện được chia sẻ trên trang Facebook cá nhân của Ngọc Kiên. Ý kiến cá nhân, không đại diện công ty nào, không phải lời hứa về quyền lợi.</p>
     </div>
     <div class="card cta">
       <h2>Nhận kế hoạch bảo vệ gia đình qua Zalo</h2>
-      <p class="sub">Con số ở trên đã xem miễn phí, không cần để lại thông tin. Nếu anh/chị muốn xem bảng phân tích chi tiết và gợi ý cách lấp khoảng thiếu hụt, bấm nút dưới đây. Tin nhắn có sẵn con số vừa tính sẽ được sao chép, anh/chị chỉ cần dán và gửi.</p>
+      <p class="sub">Con số ở trên đã xem miễn phí, không cần để lại thông tin. Nếu anh/chị muốn bản phân tích chi tiết kèm gợi ý cách lấp khoảng thiếu hụt, bấm nút dưới đây. Tin nhắn có sẵn con số vừa tính sẽ được sao chép, anh/chị chỉ cần dán và gửi vào Zalo.</p>
+      <label id="consentRow" style="display:none;font-weight:400;font-size:14px;margin:12px 0;line-height:1.45"><input type="checkbox" id="consent" style="width:auto;margin:0 8px 0 0;vertical-align:middle">Tôi đồng ý gửi các con số vừa nhập (không kèm tên hay số điện thoại) tới anh Kiên để nhận bản kế hoạch riêng của gia đình mình.</label>
       <div class="msgbox" id="msgBox"></div>
       <button class="zbtn" id="zaloBtn" type="button">Nhận kế hoạch qua Zalo</button>
       <div><a class="s2" id="lnkInbox" href="#" target="_blank" rel="noopener">Hoặc nhắn Messenger</a>
@@ -245,10 +247,11 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
       <p>Cuối năm 2025, một khách hàng của mình bị gãy chân và phải nằm viện. Viện phí hết khoảng <b>3,3 triệu đồng</b>.</p>
       <p>Theo hợp đồng bảo hiểm mà khách đã tham gia từ trước, tổng số tiền chi trả là <b>hơn 19 triệu đồng</b>, gồm 15 triệu quyền lợi tai nạn, 3,3 triệu viện phí và 800 nghìn tiền nằm viện.</p>
       <p>Mình kể lại không phải để nói ai cũng sẽ nhận được như vậy. Mỗi hợp đồng có điều khoản riêng, mỗi trường hợp mỗi khác. Mình kể để thấy rằng: một biến cố nhỏ cũng có thể tốn kém hơn mình nghĩ, và có sự chuẩn bị trước thì gia đình bớt lo hơn.</p>
+      <figure style="margin:16px 0 4px"><a href="chi-tra.jpg" target="_blank" rel="noopener"><img src="chi-tra.jpg" alt="Hình ảnh hồ sơ chi trả đã che thông tin cá nhân: thư thông báo và email xác nhận số tiền chi trả" style="width:100%;border-radius:12px;border:1px solid var(--line);display:block" loading="lazy"></a><figcaption class="hint" style="margin-top:6px">Hình trích từ bài đăng ngày 26/12/2025 trên Facebook cá nhân Ngọc Kiên. Đã che thông tin cá nhân. Bấm vào hình để xem lớn.</figcaption></figure>
       <p class="hint">Đã ẩn danh khách hàng. Câu chuyện được chia sẻ trên trang Facebook cá nhân của Ngọc Kiên. Ý kiến cá nhân, không đại diện công ty nào, không phải lời hứa về quyền lợi.</p>
     </div>
   </div>
-  <p class="disc">Công cụ chỉ mang tính tham khảo giáo dục, không phải lời khuyên tài chính hay cam kết lợi ích nào. Quan điểm trong trang là ý kiến cá nhân của Ngọc Kiên, không đại diện cho bất kỳ công ty nào. Trang không thu thập hay lưu thông tin của anh/chị.</p>
+  <p class="disc">Công cụ chỉ mang tính tham khảo giáo dục, không phải lời khuyên tài chính hay cam kết lợi ích nào. Quan điểm trong trang là ý kiến cá nhân của Ngọc Kiên, không đại diện cho bất kỳ công ty nào. Các số anh/chị nhập chỉ được gửi đi khi anh/chị tự tích đồng ý và bấm nhận kế hoạch; khi đó chúng được gửi tới Ngọc Kiên để soạn bản kế hoạch, không bán hay chia sẻ cho ai khác.</p>
 </div>
 <div class="sig">Ngọc Kiên · Ông Chú Bảo Hiểm</div>
 
@@ -257,6 +260,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 var LINK_INBOX = "https://m.me/Nn.Kien";   // ví dụ: https://m.me/ten-fanpage
 var LINK_ZALO = "https://zalo.me/0934013886";    // ví dụ: https://zalo.me/số-điện-thoại
 var GOATCOUNTER = "kiennn"; // Đo lường ẩn danh (miễn phí): tạo tài khoản ở goatcounter.com rồi điền tên vào đây, ví dụ "ongchubaohiem". Để trống = không đo.
+var ENDPOINT = "https://script.google.com/macros/s/AKfycbx4ycYRJ1598sYudmmyPf_71KqWyqiQl78_S9GOi3ky5cBUXaEZ4piC0JTNjznXtDk/exec"; // Địa chỉ Google Apps Script (kết thúc bằng /exec). Để trống = không gửi số đi đâu, ẩn ô đồng ý.
 var LINK_BOOKING = ""; // ví dụ: link Calendly / Zalo / Google Form
 // =====================================
 var $=function(i){return document.getElementById(i)};
@@ -264,7 +268,7 @@ function track(ev){try{if(GOATCOUNTER&&window.goatcounter&&window.goatcounter.co
 if(GOATCOUNTER){
   window.goatcounter={no_onload:false};
   var gs=document.createElement('script');gs.async=true;gs.src='https://gc.zgo.at/count.js';gs.setAttribute('data-goatcounter','https://'+GOATCOUNTER+'.goatcounter.com/count');document.head.appendChild(gs);
-  var dp=document.querySelector('.disc');if(dp)dp.textContent='Công cụ chỉ mang tính tham khảo giáo dục, không phải lời khuyên tài chính hay cam kết lợi ích nào. Quan điểm trong trang là ý kiến cá nhân của Ngọc Kiên, không đại diện cho bất kỳ công ty nào. Các số anh/chị nhập không được gửi đi hay lưu lại. Trang chỉ đếm ẩn danh số lượt vào, số lượt tính xong và số lượt bấm nút liên hệ, không dùng cookie, không ghi nhận danh tính.';
+  var dp=document.querySelector('.disc');if(dp)dp.textContent='Công cụ chỉ mang tính tham khảo giáo dục, không phải lời khuyên tài chính hay cam kết lợi ích nào. Quan điểm trong trang là ý kiến cá nhân của Ngọc Kiên, không đại diện cho bất kỳ công ty nào. Các số anh/chị nhập chỉ được gửi đi khi anh/chị tự tích đồng ý và bấm nhận kế hoạch; khi đó chúng được gửi tới Ngọc Kiên để soạn bản kế hoạch, không bán hay chia sẻ cho ai khác. Trang còn đếm ẩn danh số lượt vào, số lượt tính xong và số lượt bấm nút liên hệ, không dùng cookie, không ghi nhận danh tính.';
 }
 function num(id){var v=parseFloat($(id).value);return isFinite(v)&&v>0?v:0}
 function fmt(m){ // m: triệu đồng
@@ -286,6 +290,11 @@ function validate(){
   if(!(ea>0&&ret>ea)){v=parseFloat($('years').value);if(!(v>=1&&v<=40))return 'Số năm cần gia đình ổn định cần từ 1 đến 40 năm.'}
   if(parseFloat($('kids').value)>0){if(!(parseFloat($('eduYears').value)>0))return 'Anh/chị có con đang phụ thuộc, nhập giúp số năm học còn lại của mỗi bé nhé. Nếu chưa có con, đặt số con là 0.'}
   return null;
+}
+function setMsg(){
+  var c=$('consent'),withCode=ENDPOINT&&c&&c.checked;
+  var m=window._base||'';if(withCode)m+=' Mã của mình là '+window._code+'.';
+  window._msg=m;$('msgBox').textContent=m;
 }
 function calc(){
   var er=validate(),em=$('errMsg');
@@ -331,7 +340,10 @@ function calc(){
   if(exp>0&&need>0){var yy=Math.round(need/(exp*12)*10)/10;$('compare').innerHTML='Dễ hình dung: số này tương đương khoảng <b>'+yy.toLocaleString('vi-VN')+' năm</b> chi phí sinh hoạt của cả nhà ở mức hiện nay.<br><br>'+$('compare').innerHTML}
   $('compare').innerHTML+=note?'<div class="hint">'+note+'</div>':'';
   var msg='Chào anh Kiên, mình vừa tính trên web của anh: mức bảo vệ tham khảo cho gia đình mình khoảng '+fmt(need)+' (sinh hoạt '+yrs+' năm, '+kids+' bé, nợ '+fmt(debt)+'). Anh gửi mình bản kế hoạch bảo vệ gia đình nhé.';
-  $('msgBox').textContent=msg;window._msg=msg;
+  var code=String(Math.floor(1000+Math.random()*9000));
+  window._code=code;window._base=msg;
+  window._data={code:code,income:income,spouse:sp,expense:exp,years:yrs,kids:kids,edu:edu,eduYears:ey,debt:debt,assets:assets,infl:r*100,need:Math.round(need),living:Math.round(living),school:Math.round(school),reserve:Math.round(reserve),rule:Math.round(rule),netExp:netExp};
+  setMsg();
   track('tinh-xong');
   $('result').style.display='block';
   $('result').scrollIntoView({behavior:'smooth',block:'start'});
@@ -414,10 +426,15 @@ function validate1(){
   return null;
 }
 $('back').addEventListener('click',function(){if(step>1)showStep(step-1)});
+if(ENDPOINT){$('consentRow').style.display='block';$('consent').addEventListener('change',setMsg)}
 $('zaloBtn').addEventListener('click',function(){
   track('bam-zalo');
+  var sent=false;
+  if(ENDPOINT&&$('consent').checked&&window._data){
+    try{fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(window._data),keepalive:true});sent=true;track('gui-so')}catch(e){}
+  }
   var open=function(){if(LINK_ZALO)window.open(LINK_ZALO,'_blank','noopener')};
-  var done=function(ok){$('ctaMsg').textContent=ok?'Đã sao chép tin nhắn. Zalo đang mở, anh/chị chỉ cần dán và gửi nhé.':'Chưa tự sao chép được. Anh/chị bôi đen nội dung ở khung trên, sao chép rồi dán vào Zalo nhé.';open()};
+  var done=function(ok){$('ctaMsg').textContent=ok?(sent?'Các con số đã được gửi tới anh Kiên. Tin nhắn đã sao chép, Zalo đang mở, anh/chị chỉ cần dán và gửi nhé.':'Đã sao chép tin nhắn. Zalo đang mở, anh/chị chỉ cần dán và gửi nhé.'):'Chưa tự sao chép được. Anh/chị bôi đen nội dung ở khung trên, sao chép rồi dán vào Zalo nhé.';open()};
   try{navigator.clipboard.writeText(window._msg||'').then(function(){done(true)},function(){done(false)})}catch(e){done(false)}
 });
 </script>
