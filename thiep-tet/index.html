@@ -2,18 +2,18 @@
 <html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Thiệp Tết có tên · Ông Chú Bảo Hiểm</title>
-<meta name="web-ver" content="20261231a">
+<meta name="web-ver" content="20261231b">
 <style>
 :root{--ink:#2a2420;--gold:#b08a3e;--red:#8c1d28;--bg:#faf6ef}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman','Noto Serif',serif}
 .wrap{max-width:980px;margin:auto;padding:22px 16px 60px}
 h1{font-weight:400;font-size:28px;margin:6px 0 2px;letter-spacing:.3px}
 .sub{color:#6b5f55;margin:0 0 20px;font-size:15px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
 @media(max-width:760px){.grid{grid-template-columns:1fr}}
 label{display:block;font-size:13px;color:#6b5f55;margin:14px 0 5px;font-family:system-ui,sans-serif}
-input,select,textarea{width:100%;padding:11px 12px;border:1px solid #d9ccb6;border-radius:8px;background:#fff;font:16px Georgia,serif;color:var(--ink)}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid #d9ccb6;border-radius:8px;background:#fff;font:16px Georgia,'Times New Roman',serif;color:var(--ink)}
 textarea{min-height:92px;resize:vertical}textarea[readonly]{background:#f4efe5;color:#5a4f45}
 .tpls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .tpl{position:relative;border:2px solid transparent;border-radius:8px;overflow:hidden;cursor:pointer;aspect-ratio:4/5;padding:0}
@@ -105,16 +105,16 @@ function draw(c,W,H,wm){
  c.strokeStyle=t.ac;c.lineWidth=2*s;c.strokeRect(30*s,30*s,W-60*s,H-60*s);c.lineWidth=1*s;c.strokeRect(42*s,42*s,W-84*s,H-84*s);
  // hoa mai góc
  [[70,70],[W/s-70,70],[70,H/s-70],[W/s-70,H/s-70]].forEach(([x,y],i)=>{flower(c,x*s,y*s,26*s,t.fl);flower(c,(x+(x<360?44:-44))*s,(y+(y<450?20:-20))*s,13*s,t.fl);flower(c,(x+(x<360?16:-16))*s,(y+(y<450?48:-48))*s,10*s,t.fl)});
- c.textAlign='center';c.fillStyle=t.ac;c.font=`${18*s}px Georgia`;
+ c.textAlign='center';c.fillStyle=t.ac;c.font=`${18*s}px Georgia,'Times New Roman',serif`;
  c.fillText('X U Â N   Đ I N H   M Ù I   ·   2 0 2 7',W/2,150*s);
- c.fillStyle=t.tx;c.font=`italic ${62*s}px Georgia`;c.fillText('Chúc Mừng',W/2,255*s);c.font=`${62*s}px Georgia`;c.fillText('Năm Mới',W/2,325*s);
+ c.fillStyle=t.tx;c.font=`italic ${62*s}px Georgia,'Times New Roman',serif`;c.fillText('Chúc Mừng',W/2,255*s);c.font=`${62*s}px Georgia,'Times New Roman',serif`;c.fillText('Năm Mới',W/2,325*s);
  c.strokeStyle=t.ac;c.lineWidth=1.5*s;c.beginPath();c.moveTo(W/2-70*s,358*s);c.lineTo(W/2+70*s,358*s);c.stroke();flower(c,W/2,358*s,9*s,t.fl);
- c.fillStyle=t.ac;c.font=`${20*s}px Georgia`;c.fillText('Gửi '+($('to').value||'người thương'),W/2,410*s);
- c.fillStyle=t.tx;c.font=`${25*s}px Georgia`;
+ c.fillStyle=t.ac;c.font=`${20*s}px Georgia,'Times New Roman',serif`;c.fillText('Gửi '+($('to').value||'người thương'),W/2,410*s);
+ c.fillStyle=t.tx;c.font=`${25*s}px Georgia,'Times New Roman',serif`;
  const y=wrap(c,$('msg').value,W/2,470*s,W-190*s,38*s);
- c.fillStyle=t.ac;c.font=`italic ${24*s}px Georgia`;c.fillText('— '+($('from').value||'')+' —',W/2,Math.max(y+70*s,690*s));
- c.textAlign='right';c.fillStyle=t.ac;c.globalAlpha=.8;c.font=`italic ${15*s}px Georgia`;c.fillText('Ông Chú Bảo Hiểm',W-62*s,H-62*s);c.globalAlpha=1;
- if(wm){c.save();c.translate(W/2,H/2);c.rotate(-.5);c.textAlign='center';c.fillStyle='rgba(255,255,255,.22)';c.strokeStyle='rgba(0,0,0,.14)';c.lineWidth=1;c.font=`bold ${54*s}px Georgia`;for(const dy of[-170,0,170]){c.fillText('Ông Chú Bảo Hiểm · bản thử',0,dy*s);c.strokeText('Ông Chú Bảo Hiểm · bản thử',0,dy*s)}c.restore()}
+ c.fillStyle=t.ac;c.font=`italic ${24*s}px Georgia,'Times New Roman',serif`;c.fillText('— '+($('from').value||'')+' —',W/2,Math.max(y+70*s,690*s));
+ c.textAlign='right';c.fillStyle=t.ac;c.globalAlpha=.8;c.font=`italic ${15*s}px Georgia,'Times New Roman',serif`;c.fillText('Ông Chú Bảo Hiểm',W-62*s,H-62*s);c.globalAlpha=1;
+ if(wm){c.save();c.translate(W/2,H/2);c.rotate(-.5);c.textAlign='center';c.fillStyle='rgba(255,255,255,.22)';c.strokeStyle='rgba(0,0,0,.14)';c.lineWidth=1;c.font=`bold ${54*s}px Georgia,'Times New Roman',serif`;for(const dy of[-170,0,170]){c.fillText('Ông Chú Bảo Hiểm · bản thử',0,dy*s);c.strokeText('Ông Chú Bảo Hiểm · bản thử',0,dy*s)}c.restore()}
 }
 function render(){draw(cv.getContext('2d'),720,900,!pro)}
 function thumbs(){const b=$('tpls');b.innerHTML='';T.forEach((t,i)=>{const d=document.createElement('div');d.className='tpl'+(i===sel?' on':'');d.style.background=`linear-gradient(135deg,${t.bg[0]},${t.bg[1]})`;d.innerHTML=(!t.free&&!pro?'<i class="lock">Khóa</i>':'')+`<span>${t.n}</span>`;d.onclick=()=>{if(!t.free&&!pro){open_();return}sel=i;thumbs();render()};b.appendChild(d)})}
